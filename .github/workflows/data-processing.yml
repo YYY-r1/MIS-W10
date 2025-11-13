@@ -31,10 +31,10 @@ jobs:
     - name: Run data processing script
       run: python clean_and_merge.py --order-file data/order.txt --customer-file data/customer.txt --db-path data/merged_data.db
       
-    - name: Commit and push database changes
+    - name: Commit database changes (manual push required)
       run: |
         git config --local user.email "action@github.com"
         git config --local user.name "GitHub Action"
         git add data/merged_data.db
         git diff --staged --quiet || git commit -m "Auto-update database from data processing pipeline"
-        git push
+        echo "Database updated locally. Manual push required due to permissions."
